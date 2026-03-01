@@ -83,32 +83,6 @@ def romberg_integration(f, a, b, n):
 
     return R
 
-# task 8
-# Runge-Kutta 4th Order Method (RK4) Implementation
-def dydx(x, y):
-    # Define the differential equation: y' = -2x - y
-    return -2 * x - y
-
-def runge_kutta(x0, y0, xn, h):
-    # Count number of iterations
-    n = round((xn - x0) / h)
-    
-    # Initial value of y
-    y = y0
-    x = x0
-
-    # Iteration using RK2 method
-    for i in range(1, n + 1):
-        k1 = h * dydx(x, y)
-        k2 = h * dydx(x + 0.5 * h, y + 0.5 * k1)
-        
-        # Update next value of y
-        y = y + k2
-        
-        # Update next value of x
-        x = x + h
-
-    return y
 
 def dydx(x, y, equation):
     return eval(equation, {"x": x, "y": y, "np": np})
